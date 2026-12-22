@@ -1,0 +1,6 @@
+{
+  "name": "Quote of the Day",
+  "description": "A little inspiration goes a long way. Discover, copy, and share 55 curated quotes across motivation, inspiration, success, happiness, and life.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

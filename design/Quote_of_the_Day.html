@@ -1,0 +1,438 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quote of the Day — Daily Inspiration</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cad708ab5b771054===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#630ED4',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDE0FF',
+        'on-primary-container': '#3F008E',
+        'secondary': '#6A4FA0',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F3EBFA',
+        'on-secondary-container': '#523787',
+        'lavender-start': '#F7EDFF',
+        'lavender-mid': '#EFE2FF',
+        'lavender-end': '#EADDFF',
+        'surface': '#FEF7FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F9F1FF',
+        'surface-container': '#F3EBFA',
+        'surface-container-high': '#EDE5F4',
+        'on-surface': '#1D1A24',
+        'on-surface-variant': '#4A4455',
+        'outline': '#7B7487',
+        'outline-variant': '#CCC3D8',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'card-pad': '40px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '48px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'display-lg-mobile': ['26px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'quote-enter': '320ms',
+        'toast-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'quote-enter': '0ms',
+        'toast-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'quote-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'toast-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @keyframes quoteFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .quote-animate {
+      animation: quoteFadeIn 320ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .quote-animate {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-lavender-start text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <!-- Root Layout Container -->
+  <div class="min-h-screen w-full bg-gradient-to-br from-lavender-start via-lavender-mid to-lavender-end flex flex-col justify-between items-center px-page-margin py-gutter-xl sm:py-section">
+
+    <!-- Header -->
+    <header class="w-full max-w-2xl flex flex-col items-center text-center gap-gutter-sm">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-lg bg-primary text-on-primary shadow-[0_12px_28px_-6px_rgba(99,14,212,0.35)]">
+        <span class="material-symbols-outlined text-[30px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">format_quote</span>
+      </div>
+      <div class="flex flex-col items-center gap-gutter-xs">
+        <h1 class="font-headline text-headline-md text-on-surface tracking-tight" data-design-text-token="headline-md">
+          Quote of the Day
+        </h1>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          A little inspiration goes a long way.
+        </p>
+      </div>
+    </header>
+
+    <!-- Main Centered Quote Card -->
+    <main class="w-full max-w-2xl my-gutter-xl flex flex-col items-center gap-gutter-lg">
+      <!-- COMPONENT: card-action -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full bg-surface-container-lowest text-on-surface rounded-xl p-gutter-lg sm:p-card-pad shadow-[0_20px_50px_-12px_rgba(99,14,212,0.12)] flex flex-col gap-gutter-lg">
+        <!-- Card Top Meta Row -->
+        <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <span class="material-symbols-outlined text-[42px] text-primary opacity-80 select-none" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">format_quote</span>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- COMPONENT: badge-status -->
+            <span id="quote-category" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Inspirational</span>
+            </span>
+            <!-- COMPONENT: badge-numeric -->
+            <span id="quote-counter" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-container text-on-surface-variant tabular-nums">
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Quote #1 of 55</span>
+            </span>
+          </div>
+        </header>
+
+        <!-- Quote & Author Body -->
+        <div id="quote-content" class="flex flex-col gap-gutter-lg quote-animate">
+          <blockquote id="quote-text" class="font-display text-display-lg-mobile sm:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+            The only way to do great work is to love what you do.
+          </blockquote>
+          <div class="w-16 h-1 bg-outline-variant rounded-full" aria-hidden="true"></div>
+          <p id="quote-author" class="font-body text-title-md text-on-surface-variant" data-design-text-token="title-md">
+            — Steve Jobs
+          </p>
+        </div>
+
+        <!-- Action Buttons -->
+        <footer class="pt-gutter-sm border-t border-surface-container flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <!-- COMPONENT: button-primary -->
+          <button id="new-quote-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary shadow-md hover:bg-secondary active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors transition-transform duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">New Quote</span>
+          </button>
+
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-gutter-sm w-full sm:w-auto">
+            <!-- COMPONENT: button-with-icon -->
+            <button id="copy-quote-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-gutter-xs sm:gap-gutter-sm min-h-[44px] px-gutter-sm sm:px-gutter-lg py-gutter-sm rounded-md bg-surface-container-low text-on-secondary-container border border-outline-variant hover:bg-primary-container hover:border-primary active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors transition-transform duration-state-change ease-state-change cursor-pointer">
+              <span id="copy-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+              <span id="copy-label" class="font-label text-label-lg" data-design-text-token="label-lg">Copy Quote</span>
+            </button>
+
+            <!-- COMPONENT: button-secondary-share -->
+            <button id="share-quote-btn" data-component-id="button-secondary-share" data-component-type="button" data-component-variant="secondary" type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-gutter-xs sm:gap-gutter-sm min-h-[44px] px-gutter-sm sm:px-gutter-lg py-gutter-sm rounded-md bg-surface-container-low text-on-secondary-container border border-outline-variant hover:bg-primary-container hover:border-primary active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors transition-transform duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Share Quote</span>
+            </button>
+          </div>
+        </footer>
+      </article>
+
+      <!-- Additional Section: Daily Inspirational Message -->
+      <div class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-surface-container-lowest/80 border border-outline-variant/60 shadow-sm">
+        <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">auto_awesome</span>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Every day is a new opportunity.
+        </p>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-2xl text-center">
+      <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+        Made with ❤️ for daily inspiration.
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- Confirmation Toast -->
+  <div id="toast-container" class="fixed bottom-gutter-lg left-1/2 -translate-x-1/2 z-50 pointer-events-none" hidden>
+    <!-- COMPONENT: toast-success -->
+    <div role="status" aria-live="polite" data-component-id="toast-success" data-component-type="toast" data-component-variant="success" class="pointer-events-auto inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-success-container text-on-success-container shadow-lg border border-success/20">
+      <span class="material-symbols-outlined text-[18px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+      <span id="toast-message" class="font-body text-body-md" data-design-text-token="body-md">Quote copied to clipboard!</span>
+      <button id="toast-dismiss" type="button" aria-label="Dismiss feedback" class="inline-flex items-center justify-center w-6 h-6 rounded-full hover:bg-surface-container-lowest/50 transition-colors duration-state-change cursor-pointer">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const QUOTES = [
+        // Motivational (11)
+        { text: "The only way to do great work is to love what you do.", author: "Steve Jobs", category: "Motivational" },
+        { text: "Don't watch the clock; do what it does. Keep going.", author: "Sam Levenson", category: "Motivational" },
+        { text: "The future depends on what you do today.", author: "Mahatma Gandhi", category: "Motivational" },
+        { text: "Start where you are. Use what you have. Do what you can.", author: "Arthur Ashe", category: "Motivational" },
+        { text: "It always seems impossible until it's done.", author: "Nelson Mandela", category: "Motivational" },
+        { text: "Push yourself, because no one else is going to do it for you.", author: "Unknown", category: "Motivational" },
+        { text: "Great things never come from comfort zones.", author: "Roy T. Bennett", category: "Motivational" },
+        { text: "Dream it. Wish it. Do it.", author: "Unknown", category: "Motivational" },
+        { text: "Believe you can and you're halfway there.", author: "Theodore Roosevelt", category: "Motivational" },
+        { text: "Action is the foundational key to all success.", author: "Pablo Picasso", category: "Motivational" },
+        { text: "Your limitation—it's only your imagination.", author: "Unknown", category: "Motivational" },
+
+        // Inspirational (11)
+        { text: "In the middle of every difficulty lies opportunity.", author: "Albert Einstein", category: "Inspirational" },
+        { text: "What lies behind us and what lies before us are tiny matters compared to what lies within us.", author: "Ralph Waldo Emerson", category: "Inspirational" },
+        { text: "Be the change that you wish to see in the world.", author: "Mahatma Gandhi", category: "Inspirational" },
+        { text: "Everything you've ever wanted is on the other side of fear.", author: "George Addair", category: "Inspirational" },
+        { text: "Light tomorrow with today.", author: "Elizabeth Barrett Browning", category: "Inspirational" },
+        { text: "Turn your wounds into wisdom.", author: "Oprah Winfrey", category: "Inspirational" },
+        { text: "You are never too old to set another goal or to dream a new dream.", author: "C.S. Lewis", category: "Inspirational" },
+        { text: "Act as if what you do makes a difference. It does.", author: "William James", category: "Inspirational" },
+        { text: "Keep your face always toward the sunshine—and shadows will fall behind you.", author: "Walt Whitman", category: "Inspirational" },
+        { text: "Nothing is impossible. The word itself says 'I'm possible!'", author: "Audrey Hepburn", category: "Inspirational" },
+        { text: "Stars can't shine without darkness.", author: "D.H. Sidebottom", category: "Inspirational" },
+
+        // Success (11)
+        { text: "Success is not final, failure is not fatal: it is the courage to continue that counts.", author: "Winston Churchill", category: "Success" },
+        { text: "Success usually comes to those who are too busy to be looking for it.", author: "Henry David Thoreau", category: "Success" },
+        { text: "Don't be afraid to give up the good to go for the great.", author: "John D. Rockefeller", category: "Success" },
+        { text: "Opportunities don't happen. You create them.", author: "Chris Grosser", category: "Success" },
+        { text: "I find that the harder I work, the more luck I seem to have.", author: "Thomas Jefferson", category: "Success" },
+        { text: "Success is walking from failure to failure with no loss of enthusiasm.", author: "Winston Churchill", category: "Success" },
+        { text: "The secret of success is to do the common thing uncommonly well.", author: "John D. Rockefeller Jr.", category: "Success" },
+        { text: "Fall seven times and stand up eight.", author: "Japanese Proverb", category: "Success" },
+        { text: "Quality is not an act, it is a habit.", author: "Aristotle", category: "Success" },
+        { text: "If you want to achieve greatness stop asking for permission.", author: "Unknown", category: "Success" },
+        { text: "The way to get started is to quit talking and begin doing.", author: "Walt Disney", category: "Success" },
+
+        // Happiness (11)
+        { text: "Happiness is not something ready made. It comes from your own actions.", author: "Dalai Lama", category: "Happiness" },
+        { text: "For every minute you are angry you lose sixty seconds of happiness.", author: "Ralph Waldo Emerson", category: "Happiness" },
+        { text: "The purpose of our lives is to be happy.", author: "Dalai Lama", category: "Happiness" },
+        { text: "Happiness depends upon ourselves.", author: "Aristotle", category: "Happiness" },
+        { text: "Joy is not in things; it is in us.", author: "Richard Wagner", category: "Happiness" },
+        { text: "Count your age by friends, not years. Count your life by smiles, not tears.", author: "John Lennon", category: "Happiness" },
+        { text: "The most wasted of days is one without laughter.", author: "E.E. Cummings", category: "Happiness" },
+        { text: "Enjoy the little things, for one day you may look back and realize they were the big things.", author: "Robert Brault", category: "Happiness" },
+        { text: "Gratitude turns what we have into enough.", author: "Aesop", category: "Happiness" },
+        { text: "Smile, breathe, and go slowly.", author: "Thich Nhat Hanh", category: "Happiness" },
+        { text: "Happiness is a warm puppy and a quiet mind.", author: "Charles M. Schulz", category: "Happiness" },
+
+        // Life (11)
+        { text: "Life is what happens when you're busy making other plans.", author: "John Lennon", category: "Life" },
+        { text: "Get busy living or get busy dying.", author: "Stephen King", category: "Life" },
+        { text: "You only live once, but if you do it right, once is enough.", author: "Mae West", category: "Life" },
+        { text: "In three words I can sum up everything I've learned about life: it goes on.", author: "Robert Frost", category: "Life" },
+        { text: "Life is really simple, but we insist on making it complicated.", author: "Confucius", category: "Life" },
+        { text: "Life is either a daring adventure or nothing at all.", author: "Helen Keller", category: "Life" },
+        { text: "To live is the rarest thing in the world. Most people exist, that is all.", author: "Oscar Wilde", category: "Life" },
+        { text: "The unexamined life is not worth living.", author: "Socrates", category: "Life" },
+        { text: "Live in the sunshine, swim the sea, drink the wild air.", author: "Ralph Waldo Emerson", category: "Life" },
+        { text: "Life shrinks or expands in proportion to one's courage.", author: "Anais Nin", category: "Life" },
+        { text: "Every moment is a fresh beginning.", author: "T.S. Eliot", category: "Life" }
+      ];
+
+      let currentIndex = -1;
+      let toastTimer = null;
+      let copyResetTimer = null;
+
+      const quoteContent = document.getElementById("quote-content");
+      const quoteText = document.getElementById("quote-text");
+      const quoteAuthor = document.getElementById("quote-author");
+      const quoteCategory = document.getElementById("quote-category").querySelector("span");
+      const quoteCounter = document.getElementById("quote-counter").querySelector("span");
+
+      const newQuoteBtn = document.getElementById("new-quote-btn");
+      const copyQuoteBtn = document.getElementById("copy-quote-btn");
+      const copyIcon = document.getElementById("copy-icon");
+      const copyLabel = document.getElementById("copy-label");
+      const shareQuoteBtn = document.getElementById("share-quote-btn");
+
+      const toastContainer = document.getElementById("toast-container");
+      const toastMessage = document.getElementById("toast-message");
+      const toastDismiss = document.getElementById("toast-dismiss");
+
+      function getNextIndex() {
+        if (QUOTES.length <= 1) return 0;
+        let next;
+        do {
+          next = Math.floor(Math.random() * QUOTES.length);
+        } while (next === currentIndex);
+        return next;
+      }
+
+      function renderQuote(index) {
+        currentIndex = index;
+        const item = QUOTES[currentIndex];
+
+        quoteContent.classList.remove("quote-animate");
+        void quoteContent.offsetWidth;
+        quoteText.textContent = item.text;
+        quoteAuthor.textContent = "\u2014 " + item.author;
+        quoteCategory.textContent = item.category;
+        quoteCounter.textContent = "Quote #" + (currentIndex + 1) + " of " + QUOTES.length;
+        quoteContent.classList.add("quote-animate");
+      }
+
+      function showToast(message) {
+        toastMessage.textContent = message;
+        toastContainer.hidden = false;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastContainer.hidden = true;
+        }, 3000);
+      }
+
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(function () {
+            fallbackCopy(text);
+          });
+        }
+        fallbackCopy(text);
+        return Promise.resolve();
+      }
+
+      function fallbackCopy(text) {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand("copy");
+        } catch (err) {
+          // Ignore copy errors in restricted contexts
+        }
+        document.body.removeChild(textarea);
+      }
+
+      newQuoteBtn.addEventListener("click", function () {
+        renderQuote(getNextIndex());
+      });
+
+      copyQuoteBtn.addEventListener("click", function () {
+        const item = QUOTES[currentIndex];
+        const formatted = '"' + item.text + '" \u2014 ' + item.author;
+        copyTextToClipboard(formatted).then(function () {
+          copyIcon.textContent = "check";
+          copyLabel.textContent = "Copied!";
+          showToast("Quote copied to clipboard!");
+          if (copyResetTimer) clearTimeout(copyResetTimer);
+          copyResetTimer = setTimeout(function () {
+            copyIcon.textContent = "content_copy";
+            copyLabel.textContent = "Copy Quote";
+          }, 2000);
+        });
+      });
+
+      shareQuoteBtn.addEventListener("click", function () {
+        const item = QUOTES[currentIndex];
+        const formatted = '"' + item.text + '" \u2014 ' + item.author;
+        if (navigator.share) {
+          navigator.share({
+            title: "Quote of the Day",
+            text: formatted
+          }).catch(function (err) {
+            if (err && err.name !== "AbortError") {
+              copyTextToClipboard(formatted).then(function () {
+                showToast("Quote copied for sharing!");
+              });
+            }
+          });
+        } else {
+          copyTextToClipboard(formatted).then(function () {
+            showToast("Quote copied for sharing!");
+          });
+        }
+      });
+
+      toastDismiss.addEventListener("click", function () {
+        toastContainer.hidden = true;
+        if (toastTimer) clearTimeout(toastTimer);
+      });
+
+      // Initialize with a random quote on first load
+      renderQuote(getNextIndex());
+    })();
+  </script>
+
+
+</body></html>
